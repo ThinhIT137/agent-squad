@@ -1,0 +1,178 @@
+{
+  "name": "agent-squad",
+  "displayName": "GlassBox Agents",
+  "publisher": "glassbox-local",
+  "description": "Configure agent workflows and review Markdown handoffs in VS Code.",
+  "version": "0.7.2",
+  "engines": {
+    "vscode": "^1.90.0",
+    "node": ">=20"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "files": [
+    "dist/extension.js",
+    "media/glassbox.svg"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "glassbox",
+          "title": "GlassBox Agents",
+          "icon": "media/glassbox.svg"
+        }
+      ]
+    },
+    "views": {
+      "glassbox": [
+        {
+          "id": "glassbox.team",
+          "name": "GlassBox Agents"
+        },
+        {
+          "id": "glassbox.run",
+          "name": "Agent Console",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "glassbox.start",
+        "title": "Start New Task",
+        "category": "GlassBox Agents"
+      },
+      {
+        "command": "glassbox.openAgents",
+        "title": "Show Agents in Console",
+        "category": "GlassBox Agents"
+      },
+      {
+        "command": "glassbox.openAgent",
+        "title": "Focus Agent in Console",
+        "category": "GlassBox Agents",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "glassbox.history",
+        "title": "Task History",
+        "category": "GlassBox Agents"
+      },
+      {
+        "command": "glassbox.approve",
+        "title": "Approve & Run Next Step",
+        "category": "GlassBox Agents"
+      },
+      {
+        "command": "glassbox.setAgent",
+        "title": "Assign Agent",
+        "category": "GlassBox Agents"
+      },
+      {
+        "command": "glassbox.addRole",
+        "title": "Add Position",
+        "category": "GlassBox Agents"
+      },
+      {
+        "command": "glassbox.editRole",
+        "title": "Edit Position",
+        "category": "GlassBox Agents",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "glassbox.removeRole",
+        "title": "Remove Position",
+        "category": "GlassBox Agents",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "glassbox.toggleMode",
+        "title": "Toggle Approval Mode",
+        "category": "GlassBox Agents"
+      },
+      {
+        "command": "glassbox.openFile",
+        "title": "Open Handoff",
+        "category": "GlassBox Agents"
+      },
+      {
+        "command": "glassbox.selectWorkspace",
+        "title": "Select Workspace Folder",
+        "category": "GlassBox Agents"
+      }
+    ],
+    "menus": {
+      "view/item/context": [
+        {
+          "command": "glassbox.openAgent",
+          "when": "view == glassbox.team && viewItem == glassbox.position",
+          "group": "inline@0"
+        },
+        {
+          "command": "glassbox.editRole",
+          "when": "view == glassbox.team && viewItem == glassbox.position",
+          "group": "inline@1"
+        },
+        {
+          "command": "glassbox.removeRole",
+          "when": "view == glassbox.team && viewItem == glassbox.position",
+          "group": "inline@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "glassbox.openAgent",
+          "when": "false"
+        },
+        {
+          "command": "glassbox.setAgent",
+          "when": "false"
+        },
+        {
+          "command": "glassbox.openFile",
+          "when": "false"
+        },
+        {
+          "command": "glassbox.editRole",
+          "when": "false"
+        },
+        {
+          "command": "glassbox.removeRole",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GlassBox Agents",
+      "properties": {
+        "glassbox.testerWorkspaceWrite": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Allow Codex Tester to write new tests under tests/."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc --noEmit && node esbuild.js",
+    "vscode:prepublish": "pnpm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}
